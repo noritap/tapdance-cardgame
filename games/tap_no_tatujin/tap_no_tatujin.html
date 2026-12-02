@@ -13,6 +13,7 @@
       padding: 0;
       background-color: #1e1e1e;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       height: 100vh;
@@ -94,9 +95,10 @@
 </head>
 <body>
   <h1>タップの達人</h1>
+  <p style="max-width:520px;text-align:center;font-size:0.95rem;line-height:1.6;">ステップキーボードで保存した振り付けのカードが、右から流れてきます。流れる順番に合わせて足を動かしましょう。</p>
   <div class="nav-bar">
-    <button class="nav-button" onclick="window.location.href='step_keyboard.html'">ステップキーボード</button>
-    <button class="nav-button" onclick="window.location.href='tap_master.html'">Tap Master</button>
+    <button class="nav-button" onclick="window.location.href='../step_keyboard/step_keyboard.html'">ステップキーボード</button>
+    <button class="nav-button" onclick="window.location.href='../tap_master/tap_master.html'">Tap Master</button>
     <button class="nav-button" onclick="window.location.href='tap_no_tatujin.html'">タップの達人</button>
   </div>
   <div class="game-container">
@@ -105,13 +107,14 @@
   <button class="start-button" onclick="startGame()">スタート</button>
 
   <script>
-    let cards = JSON.parse(localStorage.getItem('savedCombination')) || [];
+    let cards = (JSON.parse(localStorage.getItem('savedField')) || []).map(c => typeof c === 'string' ? c : c.画像).filter(Boolean);
+    if (cards.length === 0) cards = JSON.parse(localStorage.getItem('savedCombination')) || [];
     let currentIndex = 0;
     const gameContainer = document.querySelector('.game-container');
 
     function startGame() {
       if (cards.length === 0) {
-        alert('保存されたカードがありません。');
+        alert('保存されたカードがありません。先に「ステップキーボード」で振り付けを作り、「フィールドを保存」してから遊んでください。');
         return;
       }
       document.querySelector('.start-button').style.display = 'none';

@@ -60,6 +60,8 @@
 </head>
 <body>
   <h1>Tap Master</h1>
+  <p style="max-width:520px;text-align:center;font-size:0.95rem;line-height:1.6;">カードを1枚ずつ表示します。順番を覚えて、実際に足で踏んでみましょう。「保存カードモード」はステップキーボードで保存した振り付け、「ランダムモード」は全カードから出題します。</p>
+  <p><a href="../../index.html" style="color:#f39c12;">← タイトル画面に戻る</a></p>
   <div class="mode-selector">
     <button class="mode-button" onclick="setMode('saved')">保存カードモード</button>
     <button class="mode-button" onclick="setMode('random')">ランダムモード</button>
@@ -71,13 +73,14 @@
   <button class="button" id="next-button" onclick="showNextCard()" style="display:none;">次へ</button>
 
   <script>
-    let savedCards = JSON.parse(localStorage.getItem('savedCombination')) || [];
+    let savedCards = (JSON.parse(localStorage.getItem('savedField')) || []).map(c => typeof c === 'string' ? c : c.画像).filter(Boolean);
+    if (savedCards.length === 0) savedCards = JSON.parse(localStorage.getItem('savedCombination')) || [];
     let allCards = [];
     let cards = [];
     let currentIndex = 0;
     let mode = '';
 
-    fetch('./tap_dance_card_data_updated.json')
+    fetch('../../data/tap_dance_card_data_updated.json')
       .then(response => response.json())
       .then(data => {
         allCards = data.map(card => card.画像);
@@ -92,7 +95,7 @@
 
     function startGame() {
       if (mode === 'saved' && savedCards.length === 0) {
-        alert('保存されたカードがありません。');
+        alert('保存されたカードがありません。先に「ステップキーボード」で振り付けを作り、「フィールドを保存」してから遊んでください。');
         return;
       }
       if (mode === 'random' && allCards.length === 0) {
